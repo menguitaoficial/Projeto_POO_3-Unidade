@@ -1,0 +1,18 @@
+digraph ER {
+  graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.9, bgcolor="white", pad=0.25, fontname="Arial", label="Sistema de Controle de Veículos — Diagrama Entidade-Relacionamento", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="Arial"];
+  edge [dir=none, color="#526579", penwidth=1.4, fontname="Arial", fontsize=10];
+  categorias [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dceeff"><B>CATEGORIAS</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> codigo INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome VARCHAR(60)</TD></TR></TABLE> >];
+  marcas [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dceeff"><B>MARCAS</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> codigo INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome VARCHAR(60)</TD></TR></TABLE> >];
+  modelos [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dff4e4"><B>MODELOS</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> codigo INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome VARCHAR(60)</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_categoria INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_marca INTEGER</TD></TR></TABLE> >];
+  funcionarios [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dceeff"><B>FUNCIONARIOS</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> codigo INTEGER</TD></TR><TR><TD ALIGN="LEFT">nome VARCHAR(60)</TD></TR><TR><TD ALIGN="LEFT">cpf VARCHAR(11) UNIQUE</TD></TR><TR><TD ALIGN="LEFT">carteira_motorista VARCHAR(20)</TD></TR></TABLE> >];
+  veiculos [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#dff4e4"><B>VEICULOS</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> codigo INTEGER</TD></TR><TR><TD ALIGN="LEFT">placa VARCHAR(10) UNIQUE</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_categoria INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_marca INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_modelo INTEGER</TD></TR></TABLE> >];
+  saida_veiculos [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#fff0d9"><B>SAIDA_VEICULOS</B></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B> codigo INTEGER</TD></TR><TR><TD ALIGN="LEFT">data_hora TEXT</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_funcionario INTEGER</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> codigo_veiculo INTEGER</TD></TR></TABLE> >];
+  categorias -> modelos [label="1 : N"];
+  marcas -> modelos [label="1 : N"];
+  categorias -> veiculos [label="1 : N"];
+  marcas -> veiculos [label="1 : N"];
+  modelos -> veiculos [label="1 : N"];
+  funcionarios -> saida_veiculos [label="1 : N"];
+  veiculos -> saida_veiculos [label="1 : N"];
+}

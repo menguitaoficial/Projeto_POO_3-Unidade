@@ -1,0 +1,42 @@
+erDiagram
+    CATEGORIAS ||--o{ MODELOS : classifica
+    MARCAS ||--o{ MODELOS : fabrica
+    CATEGORIAS ||--o{ VEICULOS : classifica
+    MARCAS ||--o{ VEICULOS : identifica
+    MODELOS ||--o{ VEICULOS : modelo_de
+    FUNCIONARIOS ||--o{ SAIDA_VEICULOS : registra
+    VEICULOS ||--o{ SAIDA_VEICULOS : participa
+
+    CATEGORIAS {
+        INTEGER codigo PK
+        VARCHAR nome
+    }
+    MARCAS {
+        INTEGER codigo PK
+        VARCHAR nome
+    }
+    MODELOS {
+        INTEGER codigo PK
+        VARCHAR nome
+        INTEGER codigo_categoria FK
+        INTEGER codigo_marca FK
+    }
+    FUNCIONARIOS {
+        INTEGER codigo PK
+        VARCHAR nome
+        VARCHAR cpf
+        VARCHAR carteira_motorista
+    }
+    VEICULOS {
+        INTEGER codigo PK
+        VARCHAR placa
+        INTEGER codigo_categoria FK
+        INTEGER codigo_marca FK
+        INTEGER codigo_modelo FK
+    }
+    SAIDA_VEICULOS {
+        INTEGER codigo PK
+        TEXT data_hora
+        INTEGER codigo_funcionario FK
+        INTEGER codigo_veiculo FK
+    }
